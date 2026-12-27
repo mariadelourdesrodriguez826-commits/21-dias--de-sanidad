@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21 Días de Sanidad</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="21 días de pasajes bíblicos, reflexiones, oración y diario para soltar, sanar y renovarte.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--f:#000;--c:#0c1a12;--l:#1f4230;--t:#eaf7ee;--s:#9dbfaa;--v:#2ee27a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 90% 45% at 50% 0,#0d3a22,transparent) no-repeat,var(--f);color:var(--t);font:17px/1.65 Figtree,system-ui,sans-serif;min-height:100vh}
+main{max-width:34rem;margin:auto;padding:1.5rem 1.2rem 3rem}
+h1,h2,h3,blockquote{font-family:Fraunces,Georgia,serif}
+h1{font-weight:600;font-size:clamp(2.3rem,10vw,3.4rem);line-height:1.05;margin:.8rem 0}
+h2,h3{color:var(--v);font-weight:400;margin:1.6rem 0 .6rem}
+input,textarea,button,.b{font:inherit;border-radius:12px;border:1px solid var(--l);padding:.75rem 1rem;background:var(--c);color:var(--t)}
+input,textarea{width:100%;margin:.35rem 0}
+button,.b{cursor:pointer;margin:.35rem .35rem .35rem 0}
+button:hover,.b:hover{border-color:var(--v)}
+:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+.p{background:var(--v);color:#001a0a;border-color:var(--v);font-weight:600}
+.w{display:block;width:100%;text-align:center;text-decoration:none;margin:.6rem 0}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.g button,.g i{margin:0;padding:.6rem 0;text-align:center;font-style:normal;border-radius:999px;border:1px solid var(--l)}
+.g i.on,.g .ok{background:var(--v);color:#001a0a;border-color:var(--v)}
+.s{color:var(--s)}
+ul{padding-left:1.2rem}li{margin:.4rem 0}li::marker{color:var(--v)}
+blockquote{margin:1rem 0;padding:1.3rem;background:var(--c);border-radius:16px;border:1px solid var(--l);font-size:1.25rem}
+blockquote small{color:var(--v);font-size:.9rem}
+</style></head><body><main id="m"></main>
+<script>
+const PAGO="https://TU-LINK-DE-PAGO";
+const CODIGO="SANIDAD21";
+// Enlace para compradoras: tu-sitio/#SANIDAD21 (desbloquea solo)
+let regalo=location.hash.slice(1).toUpperCase()===CODIGO;
+const S=["Soltar y Perdonar","Sanidad Interior y Paz","Propósito y Renovación"];
+// título | cita | versículo (RV 1909) | reflexión | acción | oración
+const D=`Entregar la carga|1 Pedro 5:7|Echando toda vuestra solicitud en él, porque él tiene cuidado de vosotros.|No tenés que sostener todo sola. Soltar empieza por nombrar lo que pesa.|Escribí tres cargas y entregalas una por una.|Señor, te entrego lo que no puedo controlar.
+Perdonar como fui perdonada|Efesios 4:32|Antes sed los unos con los otros benignos, misericordiosos, perdonándoos los unos á los otros, como también Dios os perdonó en Cristo.|Perdonar no es aprobar el daño, es dejar de cargarlo.|Escribí una carta que no vas a enviar.|Dios, dame un corazón dispuesto a perdonar.
+Perdonarme a mí|1 Juan 1:9|Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad.|Si Dios perdona, podés dejar de castigarte.|Decí en voz alta algo que hoy te perdonás.|Padre, recibo tu perdón y suelto la culpa.
+Dejar el pasado|Isaías 43:18|No os acordéis de las cosas pasadas, ni traigáis á memoria las cosas antiguas.|Tu historia te formó, pero no decide tu mañana.|Anotá una etapa que querés cerrar.|Señor, ayudame a mirar hacia adelante.
+Soltar el enojo|Efesios 4:26|Airaos, y no pequéis; no se ponga el sol sobre vuestro enojo.|El enojo avisa que algo dolió. Escuchalo sin dejar que gobierne.|Antes de dormir, respirá hondo y soltá un enojo del día.|Dios, calmá mi corazón.
+Bendecir al que hirió|Lucas 6:28|Bendecid á los que os maldicen, y orad por los que os calumnian.|Orar por alguien va aflojando el nudo, aunque lleve tiempo. Poner límites sigue siendo válido.|Orá un minuto por esa persona, desde donde estés segura.|Señor, saname y obrá en su vida.
+Libre para avanzar|Juan 8:36|Así que, si el Hijo os libertare, seréis verdaderamente libres.|La libertad se practica cada día.|Releé tu diario y marcá un cambio.|Gracias por la libertad que me das.
+Dios cerca del dolor|Salmo 34:18|Cercano está Jehová á los quebrantados de corazón; y salvará á los contritos de espíritu.|Tu dolor no lo aleja.|Contale a Dios cómo te sentís, sin filtro.|Quedate cerca, Señor.
+Descanso|Mateo 11:28|Venid á mí todos los que estáis trabajados y cargados, que yo os haré descansar.|Descansar también es confiar.|Regalate 15 minutos sin pantallas.|Jesús, vengo a descansar en vos.
+Paz que guarda|Filipenses 4:7|Y la paz de Dios, que sobrepuja todo entendimiento, guardará vuestros corazones y vuestros entendimientos en Cristo Jesús.|La paz puede convivir con preguntas sin respuesta.|Cambiá una preocupación por una oración.|Guardá mi mente con tu paz.
+Sin temor|Isaías 41:10|No temas, que yo soy contigo; no desmayes, que yo soy tu Dios que te esfuerzo.|El miedo pierde fuerza cuando no lo enfrentás sola.|Compartí un miedo con alguien de confianza.|Dame valor hoy.
+Sanar heridas|Salmo 147:3|Él sana á los quebrantados de corazón, y liga sus heridas.|Sanar lleva tiempo y también puede incluir ayuda profesional.|Anotá quién puede acompañarte.|Vendá mis heridas, Señor.
+Aquietar el alma|Salmo 46:10|Estad quietos, y conoced que yo soy Dios.|En el silencio se ordena lo de adentro.|Cinco minutos en silencio.|Aquietá mi interior.
+Mi valor|Salmo 139:14|Te alabaré; porque formidables, maravillosas son tus obras.|Tu valor no depende de lo que rendís.|Escribí tres cosas buenas de vos.|Gracias por haberme creado.
+Algo nuevo|2 Corintios 5:17|De modo que si alguno está en Cristo, nueva criatura es: las cosas viejas pasaron; he aquí todas son hechas nuevas.|Hoy puede ser un comienzo.|Probá un hábito pequeño.|Renovame, Señor.
+Mente renovada|Romanos 12:2|Y no os conforméis á este siglo; mas reformaos por la renovación de vuestro entendimiento.|Lo que repetís en tu mente te moldea.|Cambiá una frase dura por una verdadera.|Renová mis pensamientos.
+Planes de esperanza|Jeremías 29:11|Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.|Hay esperanza aunque no veas el camino entero.|Escribí un sueño que volvés a abrazar.|Confío mi futuro a vos.
+Confiar el camino|Proverbios 3:5|Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia.|Basta con ver el próximo paso.|Dá ese paso hoy.|Guiá mis decisiones.
+Mis dones|1 Pedro 4:10|Cada uno según el don que ha recibido, adminístrelo á los otros.|Lo que sanó en vos puede servir a otros.|Ayudá a alguien con un gesto concreto.|Usá mis dones.
+Fuerzas nuevas|Isaías 40:31|Mas los que esperan á Jehová tendrán nuevas fuerzas.|Esperar no es quedarse quieta: es seguir confiando.|Caminá diez minutos agradeciendo.|Renová mis fuerzas.
+La obra continúa|Filipenses 1:6|El que comenzó en vosotros la buena obra, la perfeccionará.|Terminás los 21 días, no el proceso.|Escribí una carta a tu yo de dentro de un año.|Gracias por lo que seguís haciendo en mí.`.split("\n").map(l=>l.split("|"));
+
+let U={},u=null;
+try{U=JSON.parse(localStorage.u21||"{}");u=localStorage.s21||null}catch(e){}
+const guardar=()=>{try{localStorage.u21=JSON.stringify(U);localStorage.s21=u||""}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=t=>(t||"").replace(/</g,"&lt;");
+const ver=(h,sin)=>{$("m").innerHTML=(sin?"":"<h2>21 Días de Sanidad</h2>")+h;scrollTo(0,0)};
+const comprar=()=>PAGO.includes("TU-LINK")?`<button class="p w" onclick="alert('El enlace de pago todavía no está configurado.')">Comprar acceso completo</button>`:`<a class="b p w" href="${PAGO}" target="_blank" rel="noopener">Comprar acceso completo</a>`;
+
+function portada(){ver(`<h1>21 Días de Sanidad</h1>
+<p class="s">Un camino bíblico para soltar lo que pesa, sanar por dentro y volver a empezar.</p>
+<div class="g" aria-label="21 días, los primeros 3 gratis">${D.map((d,i)=>`<i class="${i<3?'on':''}">${i+1}</i>`).join("")}</div>
+<p class="s">Los primeros 3 días son gratis.</p>
+<button class="p w" onclick="u&&U[u]?inicio():acceso()">Acceder a la app</button>${comprar()}
+<h3>Cada día incluye</h3><ul><li>Un versículo y una reflexión breve</li><li>Una acción concreta para hacer hoy</li><li>Una oración</li><li>Tu diario personal y tus favoritos</li></ul>
+<h3>Tres semanas</h3><ul>${S.map(x=>`<li>${x}</li>`).join("")}</ul>
+<p class="s"><small>Este programa es un acompañamiento espiritual y no reemplaza la atención médica ni psicológica.</small></p>`,true)}
+
+function acceso(){ver(`<p>Un camino de 21 días para soltar, sanar y renovarte.</p>
+<input id="e" type="email" placeholder="Tu correo"><input id="k" type="password" placeholder="Contraseña (mínimo 6)">
+<button class="p" onclick="entrar()">Entrar o registrarme</button><button onclick="portada()">Volver</button><p id="x" role="alert"></p><p class="s"><small>Tu cuenta y tu diario se guardan solo en este dispositivo y navegador. Anotá tu contraseña: no se puede recuperar.</small></p>`)}
+async function entrar(){
+ const e=$("e").value.trim().toLowerCase(),k=$("k").value;
+ if(!e.includes("@")||k.length<6)return $("x").textContent="Revisá el correo y usá al menos 6 caracteres.";
+ const b=new TextEncoder().encode(e+k);
+ const h=window.crypto&&crypto.subtle?Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b))).join("."):btoa(String.fromCharCode(...b));
+ if(U[e]&&U[e].h!==h)return $("x").textContent="La contraseña no coincide.";
+ U[e]=U[e]||{h,ok:{},notas:{},fav:{},pro:false};if(regalo)U[e].pro=true;u=e;guardar();inicio();
+}
+function inicio(){const p=U[u];
+ ver(`<p>Completaste ${Object.values(p.ok).filter(Boolean).length} de 21 días.</p>`+S.map((s,w)=>`<h3>${s}</h3><div class="g">${D.slice(w*7,w*7+7).map((_,j)=>{const i=w*7+j;return`<button class="${p.ok[i]?'ok':''}" onclick="dia(${i})">${i>2&&!p.pro?'🔒':i+1}</button>`}).join("")}</div>`).join("")+
+ `${p.pro?"":comprar()}<p><button onclick="favoritos()">Favoritos</button><button onclick="u=null;guardar();portada()">Salir</button></p>`)}
+function dia(i){const p=U[u];
+ if(i>2&&!p.pro)return ver(`<p>Los días 4 al 21 son premium.</p>${comprar()}
+ <input id="c" placeholder="Código de acceso"><button onclick="activar()">Activar</button><button onclick="inicio()">Volver</button>`);
+ const[t,c,v,r,a,o]=D[i];
+ ver(`<h2>Día ${i+1}: ${t}</h2><blockquote>${v}<br><small>${c}</small></blockquote><p>${r}</p><h3>Acción</h3><p>${a}</p><h3>Oración</h3><p>${o}</p>
+ <textarea rows="5" placeholder="Mi diario de hoy" oninput="U[u].notas[${i}]=this.value;guardar()">${esc(p.notas[i])}</textarea>
+ <button class="p" onclick="U[u].ok[${i}]=true;guardar();inicio()">Completar día</button>
+ <button onclick="U[u].fav[${i}]=!U[u].fav[${i}];guardar();dia(${i})">${p.fav[i]?'★ En favoritos':'☆ Favorito'}</button><button onclick="inicio()">Volver</button>`)}
+function activar(){if($("c").value.trim().toUpperCase()===CODIGO){U[u].pro=true;guardar();inicio()}else $("c").value=""}
+function favoritos(){const f=D.map((d,i)=>U[u].fav[i]?`<p><button onclick="dia(${i})">Día ${i+1}: ${d[0]}</button></p>`:"").join("");
+ ver((f||"<p>Marcá un día con ☆ para verlo acá.</p>")+`<button onclick="inicio()">Volver</button>`)}
+if(regalo&&u&&U[u]){U[u].pro=true;guardar()}
+u&&U[u]?inicio():portada();
+</script></body></html>
